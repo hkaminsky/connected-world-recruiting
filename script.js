@@ -1,0 +1,61 @@
+// Contact form: checks the fields, then sends the message.
+(function () {
+  const form = document.getElementById('contact-form');
+  const note = document.getElementById('form-note');
+  const sent = document.getElementById('form-sent');
+  const button = form.querySelector('.btn');
+  const EMAIL = 'susan@cwr-us.com';
+  form.noValidate = true;
+
+  const value = (name) => form.elements[name].value.trim();
+  const checks = {
+    name: () => value('name') !== '',
+    email: () => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value('email')),
+    message: () => value('message') !== '',
+  };
+
+  function check(name) {
+    const ok = checks[name]();
+    form.elements[name].setAttribute('aria-invalid', String(!ok));
+    document.getElementById('err-' + name).hidden = ok;
+    return ok;
+  }
+
+  // Once a field has been marked, clear the mark as soon as it is fixed.
+  Object.keys(checks).forEach((name) => {
+    form.elements[name].addEventListener('input', () => {
+      if (form.elements[name].getAttribute('aria-invalid') === 'true') check(name);
+    });
+  });
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    note.textContent = '';
+    const bad = Object.keys(checks).filter((name) => !check(name));
+    if (bad.length) { form.elements[bad[0]].focus(); return; }
+    if (form.elements._gotcha.value) return; // filled in only by spam bots
+
+    const endpoint = form.dataset.endpoint;
+    if (!endpoint) {
+      const lines = [value('message'), '', value('name'), value('email'), value('phone')];
+      location.href = 'mailto:' + EMAIL +
+        '?subject=' + encodeURIComponent(value('reason') + ' (from your website)') +
+        '&body=' + encodeURIComponent(lines.join('\r\n').trim());
+      note.textContent = 'Your email app should open with your message ready to send. If it doesn’t, write to me at ' + EMAIL + '.';
+      return;
+    }
+
+    button.disabled = true;
+    try {
+      const reply = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!reply.ok) throw new Error('Status ' + reply.status);
+      form.hidden = true;
+      sent.hidden = false;
+      sent.focus();
+    } catch (error) {
+      note.textContent = 'That didn’t go through. Please write to me at ' + EMAIL + '.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+})();
