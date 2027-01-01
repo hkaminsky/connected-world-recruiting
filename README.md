@@ -4,9 +4,10 @@ A plain HTML site with no build step. Open `index.html` in a browser to see it.
 
 - `index.html`: all the words on the page
 - `styles.css`: fonts, colors and layout
-- `script.js`: the contact form
+- `script.js`: the contact form, the phone menu and the ringing telephone
 - `404.html`: shown when an address doesn't exist
 - `assets/`: photo, fonts, tab icon and link preview image
+- `logo-pack/`: the logo as SVG and PNG, with ready-made pictures for LinkedIn, social and email
 
 ## Change the photo
 Replace `assets/susan-kaminsky.png` with a larger file of the same name.

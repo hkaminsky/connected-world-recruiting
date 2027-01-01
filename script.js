@@ -91,3 +91,27 @@
   art.addEventListener('pointerenter', () => ring(900));
   art.addEventListener('click', () => ring(900));
 })();
+
+// Navigation: underlines the section on screen, and closes the phone menu
+// after a choice, a tap elsewhere, or the Escape key.
+(function () {
+  const menu = document.querySelector('.drop');
+  const button = menu.querySelector('summary');
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) menu.open = false; });
+  document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.open) { menu.open = false; button.focus(); }
+  });
+
+  if (!('IntersectionObserver' in window)) return;
+  const links = [...document.querySelectorAll('.top-bar nav a')];
+  const watcher = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      links.filter((a) => a.hash === '#' + entry.target.id).forEach((a) => {
+        if (entry.isIntersecting) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+    });
+  }, { rootMargin: '-40% 0px -59% 0px' });
+  ['employers', 'candidates', 'about', 'contact'].forEach((id) => watcher.observe(document.getElementById(id)));
+})();
