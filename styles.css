@@ -8,6 +8,7 @@
 .menu-link{color:#33163a;text-decoration:none;padding:12px 0}
 .hero{padding:clamp(44px,5.6cqw,84px) var(--gutter) 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:clamp(28px,4cqw,64px);align-items:end}
 .headline{margin:0;text-wrap:balance;font-family:'Hedvig Letters Serif',Georgia,serif;font-size:clamp(42px,6cqw,86px);letter-spacing:-0.025em;font-weight:400}
+.stack{display:flex;flex-direction:column;gap:20px}
 .text{margin:0;text-wrap:pretty;font-size:clamp(18px,1.5cqw,20px);line-height:1.6;max-width:33em}
 .nowrap{white-space:nowrap}
 .desk{padding:clamp(28px,2cqw,32px) clamp(0px,3cqw,44px) 0;overflow:hidden;display:flex;justify-content:center}
@@ -19,7 +20,6 @@
 .wide-text{max-width:none}
 .specialty{padding:0 var(--gutter) clamp(60px,8.5cqw,120px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(28px,4cqw,64px);align-items:center}
 .fruit-art{display:block;width:100%;max-width:480px;height:auto}
-.stack{display:flex;flex-direction:column;gap:20px}
 .candidates{padding:clamp(60px,8.5cqw,120px) var(--gutter);background:#e6dcf7;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(28px,4cqw,64px);align-items:center}
 .art{display:flex;justify-content:center}
 .letter-art{display:block;width:100%;max-width:min(440px,62cqw);height:auto}
