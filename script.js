@@ -39,7 +39,7 @@
     if (!endpoint) {
       const lines = [value('message'), '', value('name'), value('email'), value('phone')];
       location.href = 'mailto:' + EMAIL +
-        '?subject=' + encodeURIComponent(value('reason') + ' (from your website)') +
+        '?subject=' + encodeURIComponent((value('reason') || 'A message') + ' (from your website)') +
         '&body=' + encodeURIComponent(lines.join('\r\n').trim());
       note.textContent = 'Your email app should open with your message ready to send. If it doesn’t, write to me at ' + EMAIL + '.';
       return;
@@ -114,4 +114,15 @@
     });
   }, { rootMargin: '-40% 0px -59% 0px' });
   ['employers', 'candidates', 'about', 'contact'].forEach((id) => watcher.observe(document.getElementById(id)));
+})();
+
+// The quotes are a stop for the Tab key only where they can be swiped.
+(function () {
+  const quotes = document.querySelector('.ql');
+  const update = () => {
+    if (quotes.scrollWidth > quotes.clientWidth + 1) quotes.tabIndex = 0;
+    else quotes.removeAttribute('tabindex');
+  };
+  update();
+  addEventListener('resize', update);
 })();
