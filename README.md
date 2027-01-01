@@ -10,7 +10,7 @@ A plain HTML site with no build step. Open `index.html` in a browser to see it.
 - `logo-pack/`: the logo as SVG and PNG, with ready-made pictures for LinkedIn, social and email
 
 ## Change the photo
-Replace `assets/susan-kaminsky.png` with a larger file of the same name.
+Replace `assets/susan-kaminsky.jpg` with a file of the same name. It should be 3:2 and at least 1300 pixels wide.
 
 ## Connect the contact form
 The form needs a service that accepts form posts and emails them on (Formspree, for example).
