@@ -68,7 +68,10 @@ summary::-webkit-details-marker{display:none}
 details[open] .plus{transform:rotate(45deg)}
 .fb{padding:2px 0 26px;font-size:18px;line-height:1.55}
 .fb>p{margin:0 0 16px}
-.fb li+li{margin-top:16px}
+.fb li+li{margin-top:18px}
+.fb h4{margin:0;font-family:inherit;font-size:18px;line-height:1.55}
+.fb p{color:#6d5a73}
+details[open] .fs{display:none}
 .cq{margin-top:12px;display:flex;flex-direction:column;gap:10px}
 .cq blockquote{font-size:clamp(23px,2.1cqw,30px);line-height:1.2}
 .big{margin:0;font-size:clamp(20px,1.8cqw,24px);line-height:1.75}
