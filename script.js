@@ -59,3 +59,35 @@
     }
   });
 })();
+
+// The telephone on the desk rings each time it comes into view,
+// and again when someone points at or taps the drawing.
+// People who ask their device for less motion get a still picture.
+(function () {
+  const art = document.querySelector('.desk-art');
+  if (!art || !art.getAnimations || !('IntersectionObserver' in window)) return;
+  const phone = art.querySelector('.hand');
+  const rings = art.getAnimations({ subtree: true });
+  if (!phone || !rings.length) return;
+  const QUIET = 500; // the part of the built-in delay to skip, in milliseconds
+  let visible = false;
+
+  rings.forEach((a) => a.cancel());
+
+  function ring(from) {
+    if (document.hidden || rings.some((a) => a.playState === 'running')) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    rings.forEach((a) => { a.play(); a.currentTime = from; });
+  }
+
+  new IntersectionObserver((entries) => {
+    const now = entries[entries.length - 1].isIntersecting;
+    if (now && !visible) ring(QUIET);
+    visible = now;
+  }, { threshold: 0.6 }).observe(phone);
+
+  // A page opened in a background tab rings when the tab is first looked at.
+  document.addEventListener('visibilitychange', () => { if (visible) ring(QUIET); });
+  art.addEventListener('pointerenter', () => ring(900));
+  art.addEventListener('click', () => ring(900));
+})();
